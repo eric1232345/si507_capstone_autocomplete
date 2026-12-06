@@ -1,44 +1,62 @@
-def load_words(filename):
-    with open(filename, "r", encoding="utf-8") as file:
-        words = [line.strip() for line in file if line.strip()]
+"""Command-line interface for the autocomplete system."""
 
-    return sorted(words)
-
-
-def linear_search(words, prefix):
-    results = []
-
-    for word in words:
-        if word.startswith(prefix):
-            results.append(word)
-
-    return results[:10]
+from data_loader import load_words
+from linear_search import linear_search, exact_search, count_prefix
 
 
 def main():
-    words = load_words("data/words_alpha.txt")
+    """Run the interactive word exploration program."""
+
+    words = load_words()
 
     print("Search Autocomplete System")
     print(f"Loaded {len(words)} words.")
 
     while True:
-        prefix = input("\nEnter a prefix (or quit): ").strip().lower()
+        print("\n===== Main Menu =====")
+        print("1. Prefix Search")
+        print("2. Exact Word Search")
+        print("3. Prefix Statistics")
+        print("4. Exit")
 
-        if prefix == "quit":
+        choice = input("Select an option: ").strip()
+
+        if choice == "4":
+            print("Goodbye!")
             break
 
-        if not prefix:
+        if choice not in ["1", "2", "3"]:
+            print("Invalid option.")
             continue
 
-        results = linear_search(words, prefix)
+        query = input("Enter a word or prefix: ").strip().lower()
 
-        if results:
-            print("Suggestions:")
+        if not query or not query.isascii() or not query.isalpha():
+            print("Please enter English letters only.")
+            continue
 
-            for word in results:
-                print(word)
-        else:
-            print("No matching words found.")
+        if choice == "1":
+            results = linear_search(words, query)
+
+            if results:
+                print("Suggestions:")
+
+                for word in results:
+                    print(word)
+
+            else:
+                print("No matching words found.")
+
+        elif choice == "2":
+            if exact_search(words, query):
+                print("Word found in the dataset.")
+            else:
+                print("Word not found in the dataset.")
+
+        elif choice == "3":
+            count = count_prefix(words, query)
+
+            print(f"Matching words: {count}")
 
 
 if __name__ == "__main__":
