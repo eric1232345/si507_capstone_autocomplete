@@ -5,7 +5,7 @@
 This project is an English word autocomplete system that
 allows users to explore a large English word dataset.
 
-The system will provide four interaction modes:
+The Streamlit interface provides four interaction modes:
 
 1. Prefix Search: Return up to 10 words that start with
    the given prefix, in alphabetical order.
@@ -24,8 +24,13 @@ If no matching words exist, prefix search returns an
 empty list, exact word search returns False, and prefix
 statistics returns zero.
 
-The system currently has a basic command-line interface.
-A Streamlit interface is planned for the final version.
+The system provides a Streamlit interface with four
+interaction modes and a command-line interface with
+three word exploration modes.
+
+The Streamlit interface also displays previously
+measured benchmark results for different dataset
+sizes and search prefixes.
 
 ## 2. Data Contract
 
@@ -160,30 +165,60 @@ Benchmark results are stored in:
 
 results/benchmark_results.csv
 
+
 ### Benchmark Findings
 
-The benchmark was conducted on:
+The full dataset contains 370,105 unique words.
 
-- Operating system: [Insert operating system]
-- Python version: [Insert Python version]
-- Full dataset size: [Insert actual word count]
+The following table reports the measured prefix search
+performance for the prefix "z".
 
 | Dataset Size | Prefix | Linear (ms) | Trie (ms) | Speedup |
 | --- | --- | --- | --- | --- |
-| 1,000 | z | TBD | TBD | TBD |
-| 10,000 | z | TBD | TBD | TBD |
-| 100,000 | z | TBD | TBD | TBD |
-| Full dataset | z | TBD | TBD | TBD |
+| 1,000 | z | 0.056223 | 0.004427 | 12.70x |
+| 10,000 | z | 0.568077 | 0.011753 | 48.33x |
+| 100,000 | z | 6.245367 | 0.009223 | 677.13x |
+| 370,105 | z | 20.360877 | 0.008517 | 2390.71x |
 
-The measured results show that:
+The results show that linear search becomes slower
+as the dataset grows for the prefix "z".
+Trie search remains much faster because it can
+locate the prefix without scanning unrelated words.
 
-[Describe the observed scaling behavior.]
+However, Trie is not faster for every query.
+On the full dataset, linear search takes approximately
+0.001160 ms for the prefix "a", while Trie takes
+0.004483 ms. Linear search can stop early because
+matching words appear near the beginning of the list.
 
-[Describe the cases where Trie is faster
-and where linear search is competitive.]
+For the nonexistent prefix "zzzzzzzz", linear search
+takes approximately 20.345580 ms, while Trie takes
+0.000197 ms. Trie can stop when a required character
+branch does not exist.
 
-[Describe the construction time and memory
-trade-off.]
+### Construction Time and Memory Trade-off
+
+| Dataset Size | Trie Build Time (ms) | Additional Memory (MiB) |
+| --- | --- | --- |
+| 1,000 | 2.18 | 1.64 |
+| 10,000 | 34.82 | 13.20 |
+| 100,000 | 387.87 | 89.03 |
+| 370,105 | 1064.68 | 227.74 |
+
+Trie requires approximately 1.06 seconds of construction
+time and 227.74 MiB of additional retained Python
+allocations for the full dataset.
+
+This demonstrates a space-time trade-off. Trie is
+particularly useful when many prefix queries are
+performed after the initial index construction.
+
+Linear search may be preferable when only a small
+number of queries are needed, when matching words
+are found early, or when additional memory is limited.
+
+All benchmark measurements are available in
+results/benchmark_results.csv.
 
 ### Limitations
 
