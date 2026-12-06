@@ -124,7 +124,13 @@ and Trie.
 
 ### What I Changed
 
-I selected representative prefixes, including a, m, z, and nonexistent prefixes, to evaluate search performance under different conditions. I also adjusted the dataset sizes and timing repetitions to make the comparison more reliable.
+I retained the proposed benchmark configuration,
+using the prefixes a, app, computer, z, and
+zzzzzzzz.
+
+I reviewed the measured results and used them to
+evaluate the performance and memory trade-offs
+between the two algorithms.
 
 ### Why
 
@@ -167,3 +173,33 @@ during repeated user interactions.
 The benchmark visualizations help users understand
 the trade-off between search performance,
 construction time, and memory usage.
+
+## Session 8 - 2026-12-06
+
+### Request
+
+I asked ChatGPT to review the completed repository
+against the final submission requirements and help
+prepare the README, final specification, and
+video demonstration.
+
+### What I Kept
+
+- The repository documentation structure.
+- The installation and execution instructions.
+- The analysis of measured benchmark results.
+- The final verification checklist.
+- The proposed video demonstration structure.
+
+### What I Changed
+
+I updated README.md with installation and execution instructions, replaced the placeholders in SPEC.md with actual benchmark results, and clarified the system's limitations. I also organized the video demonstration around the final submission requirements.
+
+### Why
+
+I wanted to make the project reproducible and ensure
+that the specification accurately described the
+implemented system.
+
+The final verification process helps confirm that
+the project can run in a newly cloned environment.

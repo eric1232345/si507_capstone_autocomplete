@@ -16,8 +16,8 @@ The Streamlit interface provides four interaction modes:
 4. Algorithm Comparison: Compare the performance of
    linear search and Trie across different dataset sizes.
 
-The interface will remove leading and trailing whitespace
-and convert user input to lowercase. Empty inputs and
+The interface removes leading and trailing whitespace
+and converts user input to lowercase. Empty inputs and
 inputs containing non-English letters will be rejected.
 
 If no matching words exist, prefix search returns an
@@ -48,7 +48,7 @@ per line.
 
 ### Data Cleaning
 
-The system will:
+The system:
 
 - Remove leading and trailing whitespace.
 - Convert all words to lowercase.
@@ -114,10 +114,20 @@ time to construct result strings and order child nodes.
 The initial data loading and sorting costs are shared
 by both approaches.
 
+For autocomplete, O(P + V) describes the node traversal
+cost. Constructing intermediate strings can add up to
+O(VL) time in the worst case.
+
+Each node has at most 26 children, so sorting child
+characters has a bounded cost.
+
+Prefix counting visits the entire matching subtree,
+while autocomplete stops after collecting ten results.
+
 ### Evaluation Plan
 
 The two approaches will be evaluated using dataset
-sizes of 1,000, 10,000, 100,000, and the full dataset.
+sizes of 1,000, 10,000, 100,000, and 370,105 words.
 
 The experiment will compare:
 
@@ -220,6 +230,38 @@ are found early, or when additional memory is limited.
 All benchmark measurements are available in
 results/benchmark_results.csv.
 
+### Practical Performance Implications
+
+On the full dataset, searching for the prefix "z"
+takes approximately 20.36 ms using linear search
+and 0.0085 ms using Trie.
+
+For an illustrative workload of 100 sequential
+queries per second, the available search time
+is approximately 10 ms per query.
+
+The measured linear search time for this prefix
+exceeds that budget, while Trie remains below it.
+
+This is an illustrative workload rather than a
+measured application-level throughput guarantee.
+
+The approximate break-even point can be estimated as:
+
+Q = Build Time / (Linear Search Time - Trie Search Time)
+
+Using the recorded results for prefix "z", the
+estimated break-even point is approximately 52.31
+queries.
+
+Therefore, under the assumption of repeated queries
+with the same measured costs, Trie becomes more
+time-efficient after approximately 53 queries,
+including the initial construction cost.
+
+This analysis excludes shared data-loading costs,
+web interface overhead, and additional memory costs.
+
 ### Limitations
 
 The benchmark measures repeated prefix queries
@@ -235,6 +277,33 @@ the total memory usage of the application.
 
 The system does not guarantee that Trie is faster
 than linear search for every possible query.
+
+The system returns suggestions in alphabetical order
+rather than ranking them by word frequency or relevance.
+
+The benchmark measures prefix autocomplete performance,
+not exact word search or prefix counting performance.
+
+The Streamlit interface uses cached resources to avoid
+rebuilding the Trie after each user interaction.
+
+The interface accepts submitted text queries rather
+than guaranteeing real-time suggestions after every
+individual keystroke.
+
+Suggestions are ordered alphabetically, not by word
+frequency or relevance.
+
+The benchmark evaluates prefix autocomplete performance
+rather than exact word search or prefix counting.
+
+The interface accepts submitted text queries and does
+not guarantee suggestions after every individual
+keystroke.
+
+Trie uses recursive traversal, which may encounter
+Python's recursion depth limit for extremely long
+strings.
 
 ## 4. Falsification Line
 
