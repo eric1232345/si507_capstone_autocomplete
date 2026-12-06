@@ -1,7 +1,7 @@
 """Command-line interface for the autocomplete system."""
 
 from data_loader import load_words
-from linear_search import linear_search, exact_search, count_prefix
+from trie import Trie
 
 
 def main():
@@ -9,8 +9,14 @@ def main():
 
     words = load_words()
 
+    trie = Trie()
+
+    for word in words:
+        trie.insert(word)
+
     print("Search Autocomplete System")
     print(f"Loaded {len(words)} words.")
+    print("Trie built successfully.")
 
     while True:
         print("\n===== Main Menu =====")
@@ -29,14 +35,16 @@ def main():
             print("Invalid option.")
             continue
 
-        query = input("Enter a word or prefix: ").strip().lower()
+        query = input(
+            "Enter a word or prefix: "
+        ).strip().lower()
 
         if not query or not query.isascii() or not query.isalpha():
             print("Please enter English letters only.")
             continue
 
         if choice == "1":
-            results = linear_search(words, query)
+            results = trie.autocomplete(query)
 
             if results:
                 print("Suggestions:")
@@ -48,13 +56,13 @@ def main():
                 print("No matching words found.")
 
         elif choice == "2":
-            if exact_search(words, query):
+            if trie.search(query):
                 print("Word found in the dataset.")
             else:
                 print("Word not found in the dataset.")
 
         elif choice == "3":
-            count = count_prefix(words, query)
+            count = trie.count_prefix(query)
 
             print(f"Matching words: {count}")
 
