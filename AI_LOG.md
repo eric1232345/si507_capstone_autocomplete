@@ -77,3 +77,29 @@ I simplified the specification and planned to separate data loading, search algo
 ### Why
 
 This makes the project easier to understand, maintain, and test.
+
+## Session 5 - 2026-12-06
+
+### Request
+
+I asked ChatGPT to help implement Trie, integrate it into the command-line interface, and design pytest tests.
+
+### What I Kept
+
+- The TrieNode and Trie class structure.
+- The dictionary-based child node representation.
+- The depth-first search approach for autocomplete.
+- Separate methods for prefix search, exact word search, and prefix counting.
+- The reference-based correctness tests.
+
+### What I Changed
+
+I adjusted the pytest configuration to match the test directory name.
+
+### Why
+
+Separate methods make the code modular and easy to test.
+
+The tests verify alphabetical ordering, result limits, duplicate insertion, and nonexistent prefixes. They also catch incorrect implementations that treat every existing prefix as a complete word.
+
+All 13 tests passed successfully.
