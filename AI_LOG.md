@@ -103,3 +103,35 @@ Separate methods make the code modular and easy to test.
 The tests verify alphabetical ordering, result limits, duplicate insertion, and nonexistent prefixes. They also catch incorrect implementations that treat every existing prefix as a complete word.
 
 All 13 tests passed successfully.
+
+## Session 6 - 2026-12-06
+
+### Request
+
+I asked ChatGPT to help design and implement a
+performance benchmark comparing linear search
+and Trie.
+
+### What I Kept
+
+- The reproducible dataset sampling approach.
+- The use of multiple dataset sizes and prefixes.
+- The median query timing method.
+- Separate measurements for construction time
+  and additional index memory.
+- Reference-based correctness checks.
+- CSV output for later visualization.
+
+### What I Changed
+
+I selected representative prefixes, including a, m, z, and nonexistent prefixes, to evaluate search performance under different conditions. I also adjusted the dataset sizes and timing repetitions to make the comparison more reliable.
+
+### Why
+
+I wanted to evaluate the performance trade-offs
+between linear search and Trie using reproducible
+experiments rather than theoretical claims alone.
+
+Measuring execution time and memory separately
+avoids including memory-tracing overhead in
+the search timing results.

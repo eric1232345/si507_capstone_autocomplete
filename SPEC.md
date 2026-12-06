@@ -123,7 +123,83 @@ The experiment will compare:
 Both approaches will use identical datasets, queries,
 and result limits.
 
-Actual measurements will be recorded after implementation.
+### Benchmark Methodology
+
+The benchmark uses four dataset sizes: 1,000,
+10,000, 100,000, and the full dataset.
+
+Random seed 42 is used to generate reproducible,
+nested subsets of the original dataset. Each subset
+is sorted before being passed to either algorithm.
+
+Five prefixes are evaluated, including short,
+long, alphabetically early, alphabetically late,
+and nonexistent prefixes.
+
+Both algorithms return up to ten suggestions
+in alphabetical order. Their results are checked
+against an independent reference before timing.
+
+Search time is measured using timeit. Each timing
+trial consists of 30 queries, and five trials are
+performed for each condition. The median time
+per query is reported in milliseconds.
+
+Trie construction time is measured separately
+using time.perf_counter().
+
+Additional retained index memory is measured
+using tracemalloc in a separate construction run.
+The original word list is shared by both approaches
+and is excluded from index memory measurements.
+
+The linear search implementation does not construct
+an additional index.
+
+Benchmark results are stored in:
+
+results/benchmark_results.csv
+
+### Benchmark Findings
+
+The benchmark was conducted on:
+
+- Operating system: [Insert operating system]
+- Python version: [Insert Python version]
+- Full dataset size: [Insert actual word count]
+
+| Dataset Size | Prefix | Linear (ms) | Trie (ms) | Speedup |
+| --- | --- | --- | --- | --- |
+| 1,000 | z | TBD | TBD | TBD |
+| 10,000 | z | TBD | TBD | TBD |
+| 100,000 | z | TBD | TBD | TBD |
+| Full dataset | z | TBD | TBD | TBD |
+
+The measured results show that:
+
+[Describe the observed scaling behavior.]
+
+[Describe the cases where Trie is faster
+and where linear search is competitive.]
+
+[Describe the construction time and memory
+trade-off.]
+
+### Limitations
+
+The benchmark measures repeated prefix queries
+on one English word dataset using five selected
+prefixes.
+
+Execution times depend on hardware, Python version,
+and the operating environment.
+
+The memory measurements represent additional
+Python allocations for the Trie index rather than
+the total memory usage of the application.
+
+The system does not guarantee that Trie is faster
+than linear search for every possible query.
 
 ## 4. Falsification Line
 
